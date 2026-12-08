@@ -67,25 +67,25 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-7 text-sm font-medium tracking-wide text-[#141210]">
-              <Link to="/" className="hover:text-[#9E7B34] transition">
+            <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-medium tracking-wide text-[#141210]">
+              <Link to="/" className="hover:text-[#9E7B34] transition whitespace-nowrap">
                 Home
               </Link>
-              <Link to="/shop" className="hover:text-[#9E7B34] transition">
+              <Link to="/shop" className="hover:text-[#9E7B34] transition whitespace-nowrap">
                 All Jewellery
               </Link>
-              {categories.slice(0, 4).map((cat) => (
+              {categories.map((cat) => (
                 <Link
                   key={cat._id || cat.slug}
                   to={`/shop?category=${cat.slug}`}
-                  className="hover:text-[#9E7B34] transition"
+                  className="hover:text-[#9E7B34] transition whitespace-nowrap"
                 >
                   {cat.name}
                 </Link>
               ))}
               <Link
                 to="/admin"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#C8A253]/50 bg-[#F3EDE2] text-[#141210] hover:bg-[#C8A253] hover:text-white transition text-xs uppercase tracking-wider"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#C8A253]/50 bg-[#F3EDE2] text-[#141210] hover:bg-[#C8A253] hover:text-white transition text-xs uppercase tracking-wider whitespace-nowrap"
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" />
                 {isAdmin ? 'Admin Studio' : 'Customize Store'}

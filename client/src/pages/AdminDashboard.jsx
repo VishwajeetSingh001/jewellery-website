@@ -7,6 +7,7 @@ import {
   Coins,
   LayoutTemplate,
   ShoppingBag,
+  FolderTree,
   LogOut,
   Lock,
 } from 'lucide-react';
@@ -17,6 +18,7 @@ import { formatCurrency } from '../utils/formatters';
 import ProductFormModal from '../components/admin/ProductFormModal';
 import PricingRatesTab from '../components/admin/PricingRatesTab';
 import SectionCustomizerTab from '../components/admin/SectionCustomizerTab';
+import CategoriesTab from '../components/admin/CategoriesTab';
 import OrdersTab from '../components/admin/OrdersTab';
 import { BrandCrest } from '../components/vectors/JewelleryVectors';
 
@@ -160,6 +162,7 @@ export default function AdminDashboard() {
       <div className="flex flex-wrap gap-2">
         {[
           { id: 'products', label: `Products (${products.length})`, icon: Package },
+          { id: 'categories', label: 'Categories', icon: FolderTree },
           { id: 'pricing', label: 'Metal Rates & Pricing', icon: Coins },
           { id: 'sections', label: 'Sections & Branding', icon: LayoutTemplate },
           { id: 'orders', label: 'Orders & Inquiries', icon: ShoppingBag },
@@ -266,6 +269,7 @@ export default function AdminDashboard() {
         </div>
       )}
 
+      {tab === 'categories' && <CategoriesTab />}
       {tab === 'pricing' && <PricingRatesTab onUpdated={loadProducts} />}
       {tab === 'sections' && <SectionCustomizerTab />}
       {tab === 'orders' && <OrdersTab />}

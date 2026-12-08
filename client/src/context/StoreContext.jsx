@@ -17,8 +17,11 @@ export function StoreProvider({ children }) {
   const [rates, setRates] = useState([]);
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [apiError, setApiError] = useState('');
 
   const refreshSite = useCallback(async () => {
+    setLoading(true);
+    setApiError('');
     try {
       const res = await api.get('/site');
       if (res.data.settings) setSettings(res.data.settings);
@@ -27,6 +30,10 @@ export function StoreProvider({ children }) {
       setCategories(res.data.categories || []);
     } catch (err) {
       console.error('Failed to load site configuration:', err);
+      setApiError(
+        err.response?.data?.message ||
+          'Unable to reach the backend API. Make sure the Express server and MongoDB are running.'
+      );
     } finally {
       setLoading(false);
     }
@@ -50,6 +57,7 @@ export function StoreProvider({ children }) {
         ratesMap,
         categories,
         loading,
+        apiError,
         refreshSite,
       }}
     >

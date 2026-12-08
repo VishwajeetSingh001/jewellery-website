@@ -218,6 +218,84 @@ export default function SectionCustomizerTab() {
             className="px-3.5 py-2 rounded-xl border border-[#DED4C4] text-sm"
           />
         </div>
+
+        {/* Checkout Promo Codes */}
+        <div className="pt-4 border-t border-[#F3EDE2] space-y-3">
+          <div className="flex items-center justify-between">
+            <h4 className="text-xs uppercase tracking-widest text-[#6E655F] font-semibold">
+              Active Checkout Promo Codes
+            </h4>
+            <button
+              type="button"
+              onClick={() =>
+                setSettingsForm({
+                  ...settingsForm,
+                  promoCodes: [
+                    ...(settingsForm.promoCodes || []),
+                    { code: 'FESTIVE15', discountPercent: 15, description: 'Festive Offer', isActive: true },
+                  ],
+                })
+              }
+              className="text-xs font-semibold text-[#9E7B34] hover:underline"
+            >
+              + Add Promo Code
+            </button>
+          </div>
+          <div className="space-y-2">
+            {(settingsForm.promoCodes || []).map((promo, pIdx) => (
+              <div key={pIdx} className="grid grid-cols-12 gap-2 items-center">
+                <input
+                  type="text"
+                  value={promo.code}
+                  onChange={(e) => {
+                    const next = [...(settingsForm.promoCodes || [])];
+                    next[pIdx] = { ...next[pIdx], code: e.target.value.toUpperCase() };
+                    setSettingsForm({ ...settingsForm, promoCodes: next });
+                  }}
+                  placeholder="CODE"
+                  className="col-span-4 sm:col-span-3 px-3 py-1.5 rounded-lg border border-[#DED4C4] text-xs font-mono uppercase"
+                />
+                <input
+                  type="number"
+                  min="1"
+                  max="70"
+                  value={promo.discountPercent}
+                  onChange={(e) => {
+                    const next = [...(settingsForm.promoCodes || [])];
+                    next[pIdx] = { ...next[pIdx], discountPercent: Number(e.target.value) };
+                    setSettingsForm({ ...settingsForm, promoCodes: next });
+                  }}
+                  placeholder="%"
+                  className="col-span-3 sm:col-span-2 px-3 py-1.5 rounded-lg border border-[#DED4C4] text-xs"
+                />
+                <input
+                  type="text"
+                  value={promo.description || ''}
+                  onChange={(e) => {
+                    const next = [...(settingsForm.promoCodes || [])];
+                    next[pIdx] = { ...next[pIdx], description: e.target.value };
+                    setSettingsForm({ ...settingsForm, promoCodes: next });
+                  }}
+                  placeholder="Description"
+                  className="col-span-5 sm:col-span-5 px-3 py-1.5 rounded-lg border border-[#DED4C4] text-xs"
+                />
+                <label className="col-span-12 sm:col-span-2 inline-flex items-center gap-1.5 text-xs">
+                  <input
+                    type="checkbox"
+                    checked={promo.isActive}
+                    onChange={(e) => {
+                      const next = [...(settingsForm.promoCodes || [])];
+                      next[pIdx] = { ...next[pIdx], isActive: e.target.checked };
+                      setSettingsForm({ ...settingsForm, promoCodes: next });
+                    }}
+                    className="accent-[#C8A253]"
+                  />
+                  Active
+                </label>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* Section Order & Content Editor */}
